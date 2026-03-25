@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #F5F0E8;
+    --surface: #FDFBF7;
+    --border: #EDE8E0;
+    --primary: #C4714F;
+    --primary-hover: #B05E3C;
+    --accent: #E8A87C;
+    --ink: #141210;
+    --ink-2: #7A6A5F;
+    --ink-3: #4A3D35;
+    --success: #5A8A6A;
+  }
+
+  .dark {
+    --bg: #141210;
+    --surface: #1E1916;
+    --border: #3D342D;
+    --primary: #CF7D5A;
+    --primary-hover: #D4845E;
+    --accent: #E8A87C;
+    --ink: #F0EBE3;
+    --ink-2: #A89080;
+    --ink-3: #D4C8BC;
+    --success: #7AAF8A;
+  }
+
+  * {
+    @apply transition-colors duration-200;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  /* Editorial rule */
+  .rule {
+    @apply border-t border-[var(--border)] w-full;
+  }
+
+  /* Label style — Ad Marginem signature */
+  .label {
+    @apply text-xs font-medium uppercase tracking-editorial text-[var(--ink-2)];
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Surface card */
+  .card {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-card shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-shadow duration-200 hover:shadow-card-hover cursor-pointer;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-terracotta-500 hover:bg-terracotta-600 text-cream-50 font-medium
+           px-6 py-2.5 rounded-pill transition-colors duration-150 text-sm tracking-wide;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-[var(--border)] text-[var(--ink)] hover:border-terracotta-500
+           hover:text-terracotta-500 font-medium px-6 py-2.5 rounded-pill transition-colors duration-150 text-sm;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-[var(--ink-2)] hover:text-[var(--ink)] font-medium
+           px-4 py-2 rounded-pill transition-colors duration-150 text-sm;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-[var(--surface)] border border-[var(--border)] rounded-input
+           px-4 py-3 text-sm text-[var(--ink)] placeholder-[var(--ink-2)]
+           focus:outline-none focus:border-terracotta-500 transition-colors duration-150;
+  }
+
+  .textarea {
+    @apply input resize-none;
+  }
+
+  /* Tab */
+  .tab {
+    @apply label pb-3 cursor-pointer border-b-2 border-transparent
+           hover:text-[var(--ink)] transition-colors duration-150;
+  }
+
+  .tab-active {
+    @apply tab border-terracotta-500 text-[var(--ink)];
+  }
+
+  /* Status pill */
+  .pill {
+    @apply inline-flex items-center px-3 py-1 rounded-pill text-xs font-medium uppercase tracking-wide;
+  }
+
+  .pill-suggested { @apply pill bg-cream-300 text-ink-500 dark:bg-ink-700 dark:text-ink-200; }
+  .pill-voting    { @apply pill bg-terracotta-300/20 text-terracotta-600 dark:text-terracotta-300; }
+  .pill-current   { @apply pill bg-terracotta-500 text-cream-50; }
+  .pill-finished  { @apply pill bg-sage-500/20 text-sage-600 dark:text-sage-400; }
+  .pill-archived  { @apply pill bg-ink-100 text-ink-300 dark:bg-ink-700 dark:text-ink-400; }
+
+  /* Side panel overlay */
+  .panel-overlay {
+    @apply absolute inset-0 bg-ink-800/30 z-40;
+  }
+
+  .panel {
+    @apply fixed right-0 top-0 h-full w-full max-w-[480px] bg-[var(--surface)]
+           shadow-panel z-50 overflow-y-auto;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+  .text-ink { color: var(--ink); }
+  .text-ink-2 { color: var(--ink-2); }
+  .bg-surface { background-color: var(--surface); }
+  .bg-app { background-color: var(--bg); }
+  .border-app { border-color: var(--border); }
+}
+
+/* Slider custom styling */
+input[type="range"].litora-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].litora-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].litora-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-2); }
